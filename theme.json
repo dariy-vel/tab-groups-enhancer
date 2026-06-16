@@ -1,0 +1,21 @@
+{
+    "id": "tab-groups-enhancer",
+    "js": true,
+    "preferences": "preferences.json",
+    "name": "Tab Groups Enhancer",
+    "description": "Removes 'Move to Folder...' from the tab context menu.",
+    "version": "1.0.0",
+    "style": {
+        "chrome": "userChrome.css",
+        "content": ""
+    },
+    "scripts": {
+        "JS/tab-groups-enhancer.uc.js": {
+            "name": "Remove Folders from Groups",
+            "description": "Hides folders from the 'Add Tabs to Group' context menu",
+            "include": [
+                "chrome://browser/content/browser.xhtml"
+            ]
+        }
+    }
+}

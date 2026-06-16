@@ -1,0 +1,14 @@
+[
+    {
+        "property": "pane-mod.tab-groups-enhancer.context-menu.close-group",
+        "label": "Show 'Close Group' in context menu",
+        "type": "checkbox",
+        "defaultValue": true
+    },
+    {
+        "property": "pane-mod.tab-groups-enhancer.context-menu.ungroup",
+        "label": "Show 'Ungroup' in context menu",
+        "type": "checkbox",
+        "defaultValue": true
+    }
+]

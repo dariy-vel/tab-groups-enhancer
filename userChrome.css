@@ -1,0 +1,105 @@
+#context_zenMoveToFolder,
+#context_moveToFolder,
+#context_moveTabToFolder,
+#tabContextMenu-moveToFolder,
+#tabContextMenu-moveTabToFolder,
+menu[label="Move to Folder..."],
+menuitem[label="Move to Folder..."] {
+    display: none !important;
+}
+
+/* Enable opening/closing transition animations for tab group children */
+tab-group .tabbrowser-tab,
+tab-group tab-split-view-wrapper {
+    transition: max-height 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+                min-height 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.15s ease-in-out,
+                padding-block 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+                margin-block 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+                min-width 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+                max-width 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    max-height: 50px !important;
+}
+
+/* Collapsed tab group styles with smooth transition */
+tab-group[collapsed] .tabbrowser-tab:not([visuallyselected], [multiselected]),
+tab-group[collapsed] tab-split-view-wrapper:not([hasactivetab]) {
+    max-height: 0 !important;
+    min-height: 0 !important;
+    opacity: 0 !important;
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Hide empty child container when group is collapsed to prevent extra spacing */
+tab-group[collapsed] div.tab-group-container {
+    display: none !important;
+}
+
+/* Reset tab-group spacing to align with standard vertical tabs */
+tab-group {
+    margin-top: 0px !important;
+    margin-bottom: 2px !important;
+    padding: 0px !important;
+}
+
+/* Styling for tab group label container */
+tab-group .tab-group-label-container {
+    height: 34px !important;
+    border-radius: var(--border-radius-medium, 8px) !important;
+    margin: 2px 6px !important; /* Reduced vertical margin to 2px */
+    padding: 0 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    transition: background-color 0.2s ease !important;
+}
+
+tab-group .tab-group-label-container:hover {
+    background-color: var(--tab-hover-background-color, rgba(255, 255, 255, 0.05)) !important;
+}
+
+/* Styling for the tab group label badge */
+tab-group .tab-group-label {
+    background-color: color-mix(in srgb, var(--tab-group-color) 12%, transparent) !important;
+    color: var(--tab-group-color) !important;
+    border: 1px solid color-mix(in srgb, var(--tab-group-color) 35%, transparent) !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 3px 8px !important;
+    outline: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Hover effect on the badge */
+tab-group .tab-group-label-container:hover .tab-group-label {
+    background-color: color-mix(in srgb, var(--tab-group-color) 20%, transparent) !important;
+    border-color: color-mix(in srgb, var(--tab-group-color) 60%, transparent) !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-group-color) 15%, transparent) !important;
+    transform: translateY(-0.5px) !important;
+}
+
+/* Style for active tab group (when the group contains the active/selected tab) */
+tab-group[hasactivetab] .tab-group-label {
+    background-color: var(--tab-group-color) !important;
+    color: var(--tab-group-color-invert, #ffffff) !important;
+    border-color: var(--tab-group-color) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tab-group-color) 30%, transparent) !important;
+}
+
+/* Styling for group children container with visual tree guide line */
+tab-group div.tab-group-container {
+    padding-left: 12px !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+    margin-left: 16px !important;
+    margin-block: 2px !important; /* Reduced vertical margin */
+}
